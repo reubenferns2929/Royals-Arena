@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Royals Arena – Goa | Futsal turf booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Football graphic, reused in the hero and the goal animation -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="ballg" cx=".35" cy=".3">
+        <stop offset="0" stop-color="#fff" />
+        <stop offset="1" stop-color="#b6c5bc" />
+      </radialGradient>
+    </defs>
+    <symbol id="ball" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="url(#ballg)" stroke="#111" stroke-width="2" />
+      <polygon points="50,30 68,43 61,64 39,64 32,43" fill="#111" />
+      <path d="M50 30V4M68 43l26-8M61 64l16 22M39 64L23 86M32 43L6 35" stroke="#111" stroke-width="3" fill="none" />
+    </symbol>
+  </svg>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="flood f1"></div>
+    <div class="flood f2"></div>
+
+    <div class="pitch">
+      <svg viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#3dff8a" stroke-opacity=".65" stroke-width="3">
+          <rect x="30" y="20" width="740" height="360" />
+          <path d="M400 20V380" />
+          <circle cx="400" cy="200" r="62" />
+          <rect x="30" y="110" width="110" height="180" />
+          <rect x="660" y="110" width="110" height="180" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="dots" id="dots" aria-hidden="true"></div>
+
+    <nav>
+      <b class="d">Royals Arena</b>
+      <a href="#prices">Pricing</a>
+      <a href="#book">Book</a>
+      <a href="#mineSec">My bookings</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <div class="hw">
+      <h1>Royals Arena<span>Where champions are made.</span></h1>
+      <p>Experience the game. Feel the passion. Own the pitch.</p>
+      <a class="btn" href="#book">Book your slot</a>
+      <a class="btn g" href="#about">Explore the turf</a>
+    </div>
+
+    <div class="roll" aria-hidden="true">
+      <svg><use href="#ball" /></svg>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section class="w" id="about">
+      <div class="ab">
+        <h2>More than just a turf.</h2>
+        <div>
+          <p>Welcome to Royals Arena, your destination for exciting futsal experiences in Goa. Bring your friends, build your team and experience the thrill of football on our quality playing surface.</p>
+          <ul class="facts">
+            <li><b>Open 24/7</b>Every hour of every day</li>
+            <li><b>Day and night slots</b>Night rates start at 7:00 PM</li>
+            <li><b>Betalbatim, Goa</b>Ranvaddo, Betalbatim 403713</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="w" id="prices" style="padding-top:0">
+      <h2>Pricing</h2>
+      <div class="pr">
+        <div class="pn">
+          <h3>Day slots</h3>
+          <p class="when">Before 7:00 PM</p>
+          <p class="big">₹800<small>/hour</small></p>
+          <p>Advance to book: <b>₹200</b></p>
+          <p>Pay at the turf: <b>₹600</b> per hour</p>
+        </div>
+        <div class="pn nt">
+          <h3>Night slots</h3>
+          <p class="when">From 7:00 PM onwards</p>
+          <p class="big">₹1,200<small>/hour</small></p>
+          <p>Advance to book: <b>₹500</b></p>
+          <p>Pay at the turf: <b>₹700</b> per hour</p>
+        </div>
+      </div>
+      <p class="note">The advance is part of the hourly price, not an extra charge. A booking that crosses 7:00 PM is priced hour by hour. The balance is payable before playing.</p>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="w" id="book" style="padding-top:0">
+      <h2>Book your slot</h2>
+      <div class="bk">
+
+        <div>
+          <div class="row">
+            <label>Date
+              <input type="date" id="dt">
+            </label>
+            <div class="hs">
+              <span>Hours</span>
+              <div class="st">
+                <button type="button" id="hm" aria-label="Fewer hours">−</button>
+                <output id="hr" aria-live="polite">1</output>
+                <button type="button" id="hp" aria-label="More hours">+</button>
+              </div>
+            </div>
+            <span class="pill" id="live"></span>
+          </div>
+
+          <div class="grid" id="grid" role="group" aria-label="Time slots"></div>
+
+          <p class="key">
+            <span><i class="a"></i>Available</span>
+            <span><i class="b"></i>Booked</span>
+            <span><i class="s"></i>Your pick</span>
+          </p>
+          <p class="note" style="font-size:14px">Demo availability: some slots are pre-filled as booked so you can see how the calendar behaves.</p>
+        </div>
+
+        <aside class="sum">
+          <h3 id="when">Pick a start time</h3>
+          <ul id="lines"></ul>
+          <div class="r t"><span>Total</span><b id="tt">—</b></div>
+          <div class="r n"><span>Advance to pay now</span><b id="ta">—</b></div>
+          <div class="r"><span>Pay before playing</span><b id="tb">—</b></div>
+          <input id="nm" placeholder="Your name" autocomplete="name" aria-label="Your name">
+          <input id="ph" placeholder="Mobile number" inputmode="tel" autocomplete="tel" aria-label="Mobile number">
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="button" id="pay">Pay advance</button>
+          <small>The slot is held for you only after the advance payment succeeds.</small>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- MY BOOKINGS -->
+    <section class="w" id="mineSec" style="padding-top:0">
+      <h2>My bookings</h2>
+      <div id="mine" style="margin-top:28px"></div>
+      <p class="note" style="font-size:14px">In this demo, bookings are saved in this browser only.</p>
+    </section>
+
+    <!-- VISIT -->
+    <section class="w" id="visit" style="padding-top:0">
+      <h2>Visit the arena</h2>
+      <p class="note" style="font-size:20px">
+        <b>Royals Arena – Goa</b><br>
+        Ranvaddo, Betalbatim, Goa 403713<br>
+        Phone: 093719 19889
+      </p>
+      <div class="vs">
+        <a class="btn" href="tel:+919371919889">Call now</a>
+        <a class="btn g" href="https://wa.me/919371919889?text=Hi%20Royals%20Arena%2C%20I%20want%20to%20book%20a%20slot." target="_blank" rel="noopener">WhatsApp booking</a>
+        <a class="btn g" href="https://www.google.com/maps/dir/?api=1&destination=Ranvaddo%2C%20Betalbatim%2C%20Goa%20403713" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <b class="d">Book your game. Own your moment.</b>
+    Royals Arena – Goa
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a class="wa" href="https://wa.me/919371919889" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="#04140b" />
+    </svg>
+  </a>
+
+  <!-- DEMO PAYMENT WINDOW -->
+  <div class="modal" id="pm" hidden role="dialog" aria-modal="true" aria-label="Pay advance">
+    <div class="mb">
+      <h3>Pay ₹<span id="pa"></span></h3>
+      <p>Demo checkout: no money moves. The live site sends this step to Razorpay and confirms only after the server verifies the payment.</p>
+      <div class="m">
+        <label><input type="radio" name="m" checked>UPI</label>
+        <label><input type="radio" name="m">Google Pay</label>
+        <label><input type="radio" name="m">PhonePe</label>
+        <label><input type="radio" name="m">Card</label>
+        <label><input type="radio" name="m">Net banking</label>
+      </div>
+      <button class="btn" type="button" id="ok">Pay now</button>
+      <button class="lnk" type="button" id="no">Simulate a failed payment</button>
+      <button class="lnk" type="button" id="cl">Back</button>
+    </div>
+  </div>
+
+  <!-- GOAL CELEBRATION -->
+  <div id="goal" hidden>
+    <div class="flood f1"></div>
+    <div class="flood f2"></div>
+
+    <svg class="sc" viewBox="0 0 800 480" style="overflow:visible" aria-hidden="true">
+      <defs>
+        <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse">
+          <path d="M12 0H0V12" fill="none" stroke="#fff" stroke-opacity=".4" />
+        </pattern>
+        <linearGradient id="turfg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0f6a42" />
+          <stop offset="1" stop-color="#031a10" />
+        </linearGradient>
+      </defs>
+
+      <rect x="-3000" y="290" width="6800" height="3000" fill="url(#turfg)" />
+      <path d="M-3000 290H3800" stroke="#3dff8a" stroke-opacity=".5" />
+
+      <g id="net">
+        <rect x="240" y="130" width="320" height="140" fill="url(#mesh)" />
+        <polygon points="200,110 240,130 240,270 200,290" fill="url(#mesh)" />
+        <polygon points="600,110 560,130 560,270 600,290" fill="url(#mesh)" />
+        <polygon points="200,110 600,110 560,130 240,130" fill="url(#mesh)" />
+      </g>
+
+      <g id="bl" style="opacity:0">
+        <use href="#ball" x="-50" y="-50" width="100" height="100" />
+      </g>
+
+      <path d="M200 290V110H600V290" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    <div class="flash" id="flash"></div>
+    <canvas id="cf"></canvas>
+
+    <div class="ctl">
+      <button class="lnk" type="button" id="mute" aria-label="Mute sound">🔊</button>
+      <button class="lnk" type="button" id="sk">Skip</button>
+    </div>
+
+    <div class="res">
+      <h2 class="gl">GOOOOOAL!!! ⚽</h2>
+      <p class="bc">Booking confirmed!</p>
+      <dl class="tk">
+        <div class="full"><dt>Booking ID</dt><dd id="t-i"></dd></div>
+        <div><dt>Name</dt><dd id="t-n"></dd></div>
+        <div><dt>Date</dt><dd id="t-d"></dd></div>
+        <div><dt>Playing time</dt><dd id="t-t"></dd></div>
+        <div><dt>Hours</dt><dd id="t-h"></dd></div>
+        <div><dt>Total amount</dt><dd id="t-a"></dd></div>
+        <div><dt>Advance paid</dt><dd id="t-p"></dd></div>
+        <div class="full"><dt>Remaining balance, pay before playing</dt><dd id="t-r"></dd></div>
+      </dl>
+      <button class="btn" type="button" id="vm">View my booking</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
